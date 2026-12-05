@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## FocusFlow rules
+- Pomodoro logic lives as pure functions in src/lib/focus-core.ts (tested in src/test/focus-core.test.ts); UI state in src/lib/focus-store.tsx context. Why: testable, SSR-safe.
+- Backend is mocked in src/lib/mock-api.ts (localStorage). Why: user asked for front-end first with mock calls; swap this file for real API later.
+- Timer uses end timestamps, not tick counting. Why: no drift in background tabs or after refresh.
